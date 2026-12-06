@@ -1,0 +1,39 @@
+[project]
+name = "kvpool"
+version = "0.1.1"
+description = "A KV-cache page pool shared across transformer layers, replayed on recorded page selections"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Marc Franquesa Monés" }]
+requires-python = ">=3.11"
+dependencies = ["numba>=0.61", "numpy>=2"]
+
+[project.optional-dependencies]
+# The serving benchmark, `kvpool.serve`; the simulator needs none of it.
+gpu = [
+    "accelerate>=1.0",
+    "torch>=2.8",
+    "transformers>=5.0",
+    "triton>=3.4; sys_platform == 'linux'",
+]
+
+[project.urls]
+Repository = "https://github.com/marcfranquesa/kvpool"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "NPY"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["cuda: needs the gpu extra and a CUDA device"]
